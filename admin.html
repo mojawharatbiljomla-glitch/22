@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - مجوهرات بالجملة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #FFA500;
+            --background-color: #1a1a2e;
+            --text-color: #ffffff;
+        }
+        
+        body { font-family: 'Cairo', sans-serif; }
+        .text-gold { color: var(--primary-color); }
+        .bg-gold { background-color: var(--primary-color); }
+        .sidebar { transition: all 0.3s ease; }
+        .sidebar.collapsed { transform: translateX(100%); }
+        .main-content { transition: margin-right 0.3s ease; }
+        .main-content.expanded { margin-right: 0; }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="bg-white shadow-lg fixed top-0 left-0 right-0 z-40">
+        <div class="flex items-center justify-between px-6 py-4">
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button id="sidebar-toggle" class="text-gray-600 hover:text-gold">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <h1 class="text-2xl font-bold text-gold">
+                    <i class="fas fa-gem mr-2"></i>
+                    لوحة التحكم
+                </h1>
+            </div>
+            <div class="flex items-center space-x-4 space-x-reverse">
+                <button id="theme-toggle" class="p-2 text-gray-600 hover:text-gold">
+                    <i class="fas fa-moon text-xl"></i>
+                </button>
+                <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                    <i class="fas fa-sign-out-alt ml-2"></i>
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar fixed right-0 top-16 h-full w-64 bg-white shadow-lg z-30">
+        <nav class="p-6">
+            <ul class="space-y-2">
+                <li>
+                    <a href="#dashboard" class="sidebar-link active flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-tachometer-alt ml-3"></i>
+                        لوحة التحكم
+                    </a>
+                </li>
+                <li>
+                    <a href="#products" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-gem ml-3"></i>
+                        المنتجات
+                    </a>
+                </li>
+                <li>
+                    <a href="#categories" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-tags ml-3"></i>
+                        الأقسام
+                    </a>
+                </li>
+                <li>
+                    <a href="#orders" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-shopping-cart ml-3"></i>
+                        الطلبات
+                    </a>
+                </li>
+                <li>
+                    <a href="#settings" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-cog ml-3"></i>
+                        الإعدادات
+                    </a>
+                </li>
+                <li>
+                    <a href="#pages" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-file-alt ml-3"></i>
+                        الصفحات
+                    </a>
+                </li>
+                <li>
+                    <a href="#header-footer" class="sidebar-link flex items-center p-3 rounded-lg hover:bg-gold hover:text-white transition-colors">
+                        <i class="fas fa-header ml-3"></i>
+                        الهيدر والفوتر
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content mr-64 mt-16 p-6">
+        <!-- Dashboard Section -->
+        <section id="dashboard-section" class="section-content">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">مرحباً بك في لوحة التحكم</h2>
+                <p class="text-gray-600">إدارة متجر المجوهرات الخاص بك</p>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">إجمالي المنتجات</p>
+                            <p class="text-2xl font-bold" id="total-products">8</p>
+                        </div>
+                        <div class="bg-blue-100 p-3 rounded-full">
+                            <i class="fas fa-gem text-blue-500 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">الطلبات الجديدة</p>
+                            <p class="text-2xl font-bold" id="new-orders">12</p>
+                        </div>
+                        <div class="bg-green-100 p-3 rounded-full">
+                            <i class="fas fa-shopping-cart text-green-500 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">إجمالي المبيعات</p>
+                            <p class="text-2xl font-bold text-gold" id="total-sales">15,250</p>
+                        </div>
+                        <div class="bg-yellow-100 p-3 rounded-full">
+                            <i class="fas fa-chart-line text-yellow-500 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">العملاء</p>
+                            <p class="text-2xl font-bold" id="total-customers">45</p>
+                        </div>
+                        <div class="bg-purple-100 p-3 rounded-full">
+                            <i class="fas fa-users text-purple-500 text-xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Orders -->
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6 border-b">
+                    <h3 class="text-xl font-bold">أحدث الطلبات</h3>
+                </div>
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-right py-3">رقم الطلب</th>
+                                    <th class="text-right py-3">العميل</th>
+                                    <th class="text-right py-3">المجموع</th>
+                                    <th class="text-right py-3">الحالة</th>
+                                    <th class="text-right py-3">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="recent-orders">
+                                <!-- Orders will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Products Section -->
+        <section id="products-section" class="section-content hidden">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold">إدارة المنتجات</h2>
+                <button onclick="showAddProductModal()" class="bg-gold text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                    <i class="fas fa-plus ml-2"></i>
+                    إضافة منتج
+                </button>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-right py-3">الصورة</th>
+                                    <th class="text-right py-3">الاسم</th>
+                                    <th class="text-right py-3">القسم</th>
+                                    <th class="text-right py-3">السعر</th>
+                                    <th class="text-right py-3">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="products-table">
+                                <!-- Products will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section id="categories-section" class="section-content hidden">
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-3xl font-bold">إدارة الأقسام</h2>
+                <button onclick="showAddCategoryModal()" class="bg-gold text-white px-6 py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                    <i class="fas fa-plus ml-2"></i>
+                    إضافة قسم
+                </button>
+            </div>
+
+            <div class="bg-white rounded-lg shadow">
+                <div class="p-6">
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b">
+                                    <th class="text-right py-3">الاسم</th>
+                                    <th class="text-right py-3">عدد المنتجات</th>
+                                    <th class="text-right py-3">الإجراءات</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categories-table">
+                                <!-- Categories will be loaded here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings Section -->
+        <section id="settings-section" class="section-content hidden">
+            <div class="mb-8">
+                <h2 class="text-3xl font-bold mb-2">الإعدادات</h2>
+                <p class="text-gray-600">إدارة إعدادات المتجر</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Payment & Shipping Settings -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-truck mr-2"></i>
+                        إعدادات الدفع والتوصيل
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">الحد الأدنى للطلب (درهم)</label>
+                            <input type="number" id="min-order" value="300" class="w-full p-3 border rounded-lg" onchange="updateShippingRules()">
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <h4 class="font-bold mb-3">قواعد التوصيل:</h4>
+                            <div id="shipping-rules" class="space-y-3">
+                                <!-- Shipping rules will be loaded here -->
+                            </div>
+                            <button onclick="addShippingRule()" class="text-blue-500 hover:text-blue-700 text-sm">
+                                <i class="fas fa-plus mr-1"></i>
+                                إضافة قاعدة جديدة
+                            </button>
+                        </div>
+                        
+                        <button onclick="savePaymentSettings()" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-save mr-2"></i>
+                            حفظ الإعدادات
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Color Settings -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-palette mr-2"></i>
+                        إعدادات الألوان
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">اللون الأساسي</label>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <input type="color" id="primary-color" value="#FFD700" class="w-16 h-10 border rounded cursor-pointer">
+                                <input type="text" value="#FFD700" class="flex-1 p-2 border rounded-lg text-sm" readonly>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">اللون الثانوي</label>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <input type="color" id="secondary-color" value="#FFA500" class="w-16 h-10 border rounded cursor-pointer">
+                                <input type="text" value="#FFA500" class="flex-1 p-2 border rounded-lg text-sm" readonly>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">لون الخلفية</label>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <input type="color" id="background-color" value="#1a1a2e" class="w-16 h-10 border rounded cursor-pointer">
+                                <input type="text" value="#1a1a2e" class="flex-1 p-2 border rounded-lg text-sm" readonly>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-sm font-bold mb-2">لون النص</label>
+                            <div class="flex items-center space-x-3 space-x-reverse">
+                                <input type="color" id="text-color" value="#ffffff" class="w-16 h-10 border rounded cursor-pointer">
+                                <input type="text" value="#ffffff" class="flex-1 p-2 border rounded-lg text-sm" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="border-t pt-4">
+                            <h4 class="font-bold mb-2">معاينة الألوان:</h4>
+                            <div id="color-preview" class="p-4 rounded-lg border" style="background-color: var(--background-color); color: var(--text-color);">
+                                <div class="text-lg font-bold" style="color: var(--primary-color);">لون أساسي</div>
+                                <div style="color: var(--secondary-color);">لون ثانوي</div>
+                                <div class="text-sm mt-2">نص عادي</div>
+                            </div>
+                        </div>
+                        
+                        <button onclick="saveColorSettings()" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-save mr-2"></i>
+                            حفظ الألوان
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contact Settings -->
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        معلومات التواصل
+                    </h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold mb-2">رقم الهاتف</label>
+                            <input type="tel" id="phone-number" value="+212 6XX XXX XXX" class="w-full p-3 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">البريد الإلكتروني</label>
+                            <input type="email" id="email" value="info@jewelry-wholesale.com" class="w-full p-3 border rounded-lg">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2">العنوان</label>
+                            <textarea id="address" class="w-full p-3 border rounded-lg" rows="3">المغرب - الدار البيضاء</textarea>
+                        </div>
+                        <button onclick="saveContactSettings()" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                            <i class="fas fa-save mr-2"></i>
+                            حفظ المعلومات
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add Product Modal -->
+    <div id="add-product-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4 max-h-screen overflow-y-auto">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold">إضافة منتج جديد</h3>
+                <button onclick="closeAddProductModal()" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+            <form id="add-product-form">
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-bold mb-2">اسم المنتج</label>
+                        <input type="text" id="product-name" class="w-full p-3 border rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">الوصف</label>
+                        <textarea id="product-description" class="w-full p-3 border rounded-lg" rows="3" required></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">السعر (درهم)</label>
+                        <input type="number" id="product-price" class="w-full p-3 border rounded-lg" required>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">القسم</label>
+                        <select id="product-category" class="w-full p-3 border rounded-lg" required>
+                            <option value="">اختر القسم</option>
+                            <option value="watches-women">ساعات نسائية</option>
+                            <option value="watches-men">ساعات رجالية</option>
+                            <option value="jewelry">مجوهرات</option>
+                            <option value="glasses">نظارات</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-bold mb-2">رابط الصورة</label>
+                        <input type="url" id="product-image" class="w-full p-3 border rounded-lg" placeholder="https://example.com/image.jpg" required>
+                    </div>
+                </div>
+                <div class="flex gap-4 mt-6">
+                    <button type="submit" class="flex-1 bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                        إضافة المنتج
+                    </button>
+                    <button type="button" onclick="closeAddProductModal()" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💎 مجوهرات بالجملة - الموقع الرسمي</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #FFD700;
+            --secondary-color: #FFA500;
+            --background-color: #1a1a2e;
+            --text-color: #ffffff;
+        }
+        
+        body { font-family: 'Cairo', sans-serif; }
+        .gold-gradient { background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); }
+        .jewelry-card { transition: all 0.3s ease; }
+        .jewelry-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+        .hero-bg { background: linear-gradient(135deg, var(--background-color) 0%, #16213e 50%, #0f3460 100%); }
+        .text-gold { color: var(--primary-color); }
+        .text-rose { color: #E91E63; }
+        .bg-dark { background-color: var(--background-color); }
+        .bg-light { background-color: #ffffff; }
+        .dark-mode { background-color: var(--background-color); color: var(--text-color); }
+        .light-mode { background-color: #ffffff; color: var(--background-color); }
+    </style>
+</head>
+<body class="light-mode transition-all duration-500">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 shadow-lg transition-all duration-300" id="header">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <div class="text-2xl font-bold text-gold">
+                        <i class="fas fa-gem mr-2"></i>
+                        مجوهرات بالجملة
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-6 space-x-reverse">
+                    <a href="#home" class="hover:text-gold transition-colors">الرئيسية</a>
+                    <a href="#watches-women" class="hover:text-gold transition-colors">ساعات نسائية</a>
+                    <a href="#watches-men" class="hover:text-gold transition-colors">ساعات رجالية</a>
+                    <a href="#jewelry" class="hover:text-gold transition-colors">مجوهرات</a>
+                    <a href="#glasses" class="hover:text-gold transition-colors">نظارات</a>
+                    <a href="#about" class="hover:text-gold transition-colors">من نحن</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4 space-x-reverse">
+                    <button id="cart-btn" class="relative p-2 hover:text-gold transition-colors">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -left-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                    </button>
+                    <button id="theme-toggle" class="p-2 hover:text-gold transition-colors">
+                        <i class="fas fa-moon text-xl"></i>
+                    </button>
+                    <button id="admin-btn" class="bg-gold text-white px-4 py-2 rounded-lg hover:bg-yellow-600 transition-colors">
+                        لوحة التحكم
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+        <div class="absolute inset-0 opacity-20">
+            <div class="floating-gems"></div>
+        </div>
+        <div class="container mx-auto px-4 text-center relative z-10">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fade-in">
+                <span class="text-gold">مجوهرات</span> فاخرة
+            </h1>
+            <p class="text-xl md:text-2xl mb-8 animate-fade-in-delay">
+                تشكيلة واسعة من أجمل المجوهرات والساعات بأسعار الجملة
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in-delay-2">
+                <button onclick="scrollToSection('products')" class="gold-gradient text-white px-8 py-4 rounded-full text-lg font-semibold hover:shadow-lg transition-all duration-300 transform hover:scale-105">
+                    تصفح المنتجات
+                </button>
+                <button onclick="showAbout()" class="border-2 border-white text-white px-8 py-4 rounded-full text-lg font-semibold hover:bg-white hover:text-gray-800 transition-all duration-300">
+                    معرفة المزيد
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-4xl font-bold text-center mb-16">
+                <span class="text-gold">منتجاتنا</span> المميزة
+            </h2>
+            
+            <!-- Categories Tabs -->
+            <div class="flex flex-wrap justify-center mb-12 gap-4">
+                <button onclick="filterProducts('all')" class="category-btn active px-6 py-3 rounded-full border-2 border-gold text-gold hover:bg-gold hover:text-white transition-all">
+                    الكل
+                </button>
+                <button onclick="filterProducts('watches-women')" class="category-btn px-6 py-3 rounded-full border-2 border-gray-300 hover:border-gold hover:text-gold transition-all">
+                    ساعات نسائية
+                </button>
+                <button onclick="filterProducts('watches-men')" class="category-btn px-6 py-3 rounded-full border-2 border-gray-300 hover:border-gold hover:text-gold transition-all">
+                    ساعات رجالية
+                </button>
+                <button onclick="filterProducts('jewelry')" class="category-btn px-6 py-3 rounded-full border-2 border-gray-300 hover:border-gold hover:text-gold transition-all">
+                    مجوهرات
+                </button>
+                <button onclick="filterProducts('glasses')" class="category-btn px-6 py-3 rounded-full border-2 border-gray-300 hover:border-gold hover:text-gold transition-all">
+                    نظارات
+                </button>
+            </div>
+
+            <!-- Products Grid -->
+            <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Products will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Sidebar -->
+    <div id="cart-sidebar" class="fixed right-0 top-0 h-full w-96 bg-white shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="p-6 border-b">
+            <div class="flex items-center justify-between">
+                <h3 class="text-xl font-bold">سلة المشتريات</h3>
+                <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6">
+            <!-- Cart items will be loaded here -->
+        </div>
+        <div class="border-t p-6">
+            <div id="cart-shipping-info" class="mb-4">
+                <!-- Shipping info will be loaded here -->
+            </div>
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-bold">الإجمالي:</span>
+                <span id="cart-total" class="font-bold text-gold">0 درهم</span>
+            </div>
+            <button id="checkout-btn" class="w-full bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                إتمام الشراء
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 hidden z-40"></div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="text-2xl font-bold text-gold mb-4">
+                        <i class="fas fa-gem mr-2"></i>
+                        مجوهرات بالجملة
+                    </div>
+                    <p class="text-gray-400">
+                        تشكيلة واسعة من أجمل المجوهرات والساعات بأسعار الجملة
+                    </p>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">روابط سريعة</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#home" class="text-gray-400 hover:text-gold transition-colors">الرئيسية</a></li>
+                        <li><a href="#products" class="text-gray-400 hover:text-gold transition-colors">المنتجات</a></li>
+                        <li><a href="#about" class="text-gray-400 hover:text-gold transition-colors">من نحن</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">تواصل معنا</h4>
+                    <div class="space-y-2">
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-gold ml-2"></i>
+                            <span class="text-gray-400">+212 6XX XXX XXX</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-gold ml-2"></i>
+                            <span class="text-gray-400">info@jewelry-wholesale.com</span>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-lg font-bold mb-4">تابعنا</h4>
+                    <div class="flex space-x-4 space-x-reverse">
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                            <i class="fab fa-facebook text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-gold transition-colors">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 مجوهرات بالجملة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-lg max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold mb-6 text-center">تسجيل دخول المدير</h3>
+            <form id="admin-login-form">
+                <div class="mb-4">
+                    <label class="block text-sm font-bold mb-2">اسم المستخدم</label>
+                    <input type="text" id="admin-username" class="w-full p-3 border rounded-lg" required>
+                </div>
+                <div class="mb-6">
+                    <label class="block text-sm font-bold mb-2">كلمة المرور</label>
+                    <input type="password" id="admin-password" class="w-full p-3 border rounded-lg" required>
+                </div>
+                <div class="flex gap-4">
+                    <button type="submit" class="flex-1 bg-gold text-white py-3 rounded-lg hover:bg-yellow-600 transition-colors">
+                        تسجيل الدخول
+                    </button>
+                    <button type="button" id="close-admin-modal" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors">
+                        إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
